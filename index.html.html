@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valeria Tolentino Hot</title>
+    <style>
+        :root {
+            --primary-red: #c0392b; /* Darker, rich red */
+            --secondary-red: #e74c3c; /* Brighter red for accents */
+            --dark-bg: #1a1a1a; /* Very dark background */
+            --text-light: #f5f5f5;
+            --text-muted: #aaaaaa;
+            --accent-gold: #f1c40f;
+            --blur-strength: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #330000 50%, var(--dark-bg) 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--secondary-red);
+            margin-bottom: 15px;
+        }
+        h1 { font-size: 2.5em; text-align: center; margin-top: 20px; text-shadow: 0 0 15px rgba(231,76,60,0.5); }
+        h2 { font-size: 2em; }
+        h3 { font-size: 1.5em; }
+        h4 { font-size: 1.2em; }
+
+        p { margin-bottom: 10px; }
+        strong { color: var(--secondary-red); }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, var(--secondary-red), var(--primary-red));
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+            text-decoration: none; /* For links styled as buttons */
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, var(--primary-red), var(--secondary-red));
+            box-shadow: 0 6px 20px rgba(192, 57, 43, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--dark-bg);
+            border: 2px solid var(--text-muted);
+            color: var(--text-muted);
+        }
+        .btn-secondary:hover {
+            background: var(--text-muted);
+            color: var(--dark-bg);
+            border-color: var(--text-muted);
+        }
+
+        .btn-delete {
+            background: #c0392b; /* A distinct red for delete */
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+        }
+        .btn-delete:hover {
+            background: #e74c3c;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .main-header {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--secondary-red);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(192, 57, 43, 0.2);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--secondary-red);
+            padding-bottom: 10px;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(192, 57, 43, 0.4);
+        }
+
+        .content-media-wrapper {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--dark-bg); /* Fallback */
+        }
+
+        .content-media-wrapper img,
+        .content-media-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(var(--blur-strength));
+            transition: filter 0.5s ease;
+        }
+
+        .content-card.unlocked .content-media-wrapper img,
+        .content-card.unlocked .content-media-wrapper video {
+            filter: blur(0);
+        }
+
+        .content-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s;
+            pointer-events: none; /* Allow clicks to pass to the card */
+        }
+
+        .content-card:not(.unlocked) .content-overlay {
+            opacity: 1;
+        }
+        .content-card.unlocked .content-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .content-lock-icon {
+            font-size: 4em;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .content-price {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+        }
+
+        .content-title {
+            font-size: 1.1em;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .content-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto; /* Pushes actions to bottom */
+            padding-bottom: 15px; /* Space from bottom */
+            width: 100%;
+            justify-content: center;
+        }
+
+        .content-actions .btn {
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 5000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #330000 100%);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            border: 2px solid var(--secondary-red);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 30px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .modal-close-btn:hover {
+            color: var(--secondary-red);
+        }
+
+        .modal-preview-media {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            filter: blur(var(--blur-strength)); /* Preview is always blurred */
+        }
+
+        .modal.unlocked-view .modal-preview-media {
+            filter: blur(0);
+        }
+
+        /* Purchase Modal Specifics */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .payment-method {
+            padding: 15px 10px;
+            background: rgba(255,255,255,0.08);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-light);
+        }
+
+        .payment-method:hover, .payment-method.selected {
+            border-color: var(--secondary-red);
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        .payment-method-icon {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .payment-method-name {
+            font-size: 12px;
+        }
+
+        .purchase-price-modal {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--accent-gold);
+            margin: 20px 0;
+        }
+
+        /* Add Content Modal */
+        .upload-area {
+            border: 3px dashed rgba(255,255,255,0.3);
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-muted);
+        }
+        .upload-area:hover {
+            border-color: var(--secondary-red);
+            background: rgba(231, 76, 60, 0.1);
+        }
+        .upload-icon { font-size: 50px; margin-bottom: 10px; color: var(--secondary-red); }
+
+        .content-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .content-type-btn {
+            flex: 1;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .content-type-btn.active {
+            border-color: var(--secondary-red);
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        /* View Modal Specifics */
+        .view-modal-content {
+            background: none; /* Transparent background for media */
+            border: none;
+            padding: 0;
+            max-width: 90%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .view-modal-media {
+            max-width: 90%;
+            max-height: 90vh;
+            object-fit: contain;
+            filter: blur(var(--blur-strength)); /* Default blurred */
+            transition: filter 0.5s ease;
+        }
+
+        .view-modal.unlocked .view-modal-media {
+            filter: blur(0);
+        }
+
+        .view-warning {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(192, 57, 43, 0.9);
+            color: var(--text-light);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 6000; /* Ensure it's above media */
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(192, 57, 43, 0.5);
+        }
+
+        /* Profile/Config Section */
+        .config-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(0,0,0,0.4);
+            color: var(--text-light);
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--secondary-red);
+        }
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Earnings Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .stat-card {
+            background: rgba(0,0,0,0.5);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
+        .stat-label {
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* Withdrawal Section */
+        .withdrawal-form {
+            background: rgba(0,0,0,0.4);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        .withdraw-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--secondary-red));
+            border: none;
+            border-radius: 10px;
+            color: var(--dark-bg);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .withdraw-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(241, 196, 15, 0.4);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, #28a745, #20c997); /* Green for success */
+            color: var(--text-light);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 6000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            font-weight: bold;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top-color: var(--secondary-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        .spinner.active {
+            display: block;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Admin Tab Navigation (for creator dashboard) */
+        .admin-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .admin-tab {
+            padding: 12px 25px;
+            background: rgba(0,0,0,0.4);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 1em;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .admin-tab.active {
+            background: linear-gradient(45deg, var(--secondary-red), var(--primary-red));
+            color: var(--text-light);
+            box-shadow: 0 6px 15px rgba(192, 57, 43, 0.4);
+        }
+        .admin-tab:hover {
+            background: linear-gradient(45deg, var(--primary-red), var(--secondary-red));
+        }
+        .admin-tab-content {
+            display: none;
+        }
+        .admin-tab-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .content-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .admin-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            .modal-content {
+                max-width: 95%;
+                padding: 20px;
+            }
+        }
+        @media (max-width: 480px) {
+             .payment-methods {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Security Warning Overlay */
+        .security-warning-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            color: var(--accent-gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            text-align: center;
+            padding: 50px;
+            z-index: 9999; /* High z-index */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .security-warning-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .security-warning-overlay .btn {
+            margin-top: 30px;
+            font-size: 1.2em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>Valeria Tolentino Hot</h1>
+        <p>Contenido exclusivo y privado</p>
+    </header>
+
+    <div class="container">
+        <!-- Admin/Creator Section -->
+        <div class="section admin-panel">
+            <h2 class="section-title">Panel de Control (Creator)</h2>
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-tab="content">Gestionar Contenido</button>
+                <button class="admin-tab" data-tab="earnings">Ganancias y Retiros</button>
+                <button class="admin-tab" data-tab="profile">Configuración</button>
+            </div>
+
+            <!-- Content Management Tab -->
+            <div id="admin-content" class="admin-tab-content active">
+                <button class="btn" onclick="openAddContentModal()">+ Agregar Nuevo Contenido</button>
+                <div class="content-grid" id="contentGrid">
+                    <!-- Content cards will be loaded here by JS -->
+                </div>
+            </div>
+
+            <!-- Earnings Tab -->
+            <div id="admin-earnings" class="admin-tab-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalEarnings">$0.00</div>
+                        <div class="stat-label">Ganancias Totales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="pendingBalance">$0.00</div>
+                        <div class="stat-label">Pendiente de Pago</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalSales">0</div>
+                        <div class="stat-label">Ventas Totales</div>
+                    </div>
+                </div>
+                <div class="withdrawal-form">
+                    <h3 class="section-title">Métodos de Retiro</h3>
+                    <div class="form-group">
+                        <label class="form-label">Selecciona Método de Pago</label>
+                        <div class="payment-methods" id="creatorPaymentMethods">
+                            <div class="payment-method" onclick="selectCreatorPayment(this, 'visa')" data-method="visa">💳 Visa</div>
+                            <div class="payment-method" onclick="selectCreatorPayment(this, 'mastercard')" data-method="mastercard">💳 Mastercard</div>
+                            <div class="payment-method" onclick="selectCreatorPayment(this, 'paypal')" data-method="paypal">🅿️ PayPal</div>
+                            <div class="payment-method" onclick="selectCreatorPayment(this, 'binance')" data-method="binance">₿ Binance</div>
+                            <div class="payment-method" onclick="selectCreatorPayment(this, 'lemon')" data-method="lemon">🍋 Lemon Cash</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Detalles de la cuenta/billetera</label>
+                        <input type="text" class="form-input" id="creatorAccountDetails" placeholder="Número de cuenta, email, dirección de billetera">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Monto a Retirar (USD)</label>
+                        <input type="number" class="form-input" id="withdrawAmount" placeholder="0.00" min="10">
+                    </div>
+                    <button class="withdraw-btn" onclick="requestWithdrawal()">Solicitar Retiro</button>
+                </div>
+                 <h3 class="section-title" style="margin-top: 30px;">Historial de Transacciones</h3>
+                <div id="transactionHistory">
+                    <!-- Transaction history will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="admin-profile" class="admin-tab-content">
+                <div class="form-group">
+                    <label class="form-label">Nombre del Artista/Perfil</label>
+                    <input type="text" class="form-input" id="profileNameInput" placeholder="Valeria Tolentino">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Breve Descripción</label>
+                    <textarea class="form-textarea" id="profileBioInput" placeholder="Explora mi mundo más íntimo y privado. Contenido exclusivo solo para ti."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Foto de Perfil (URL)</label>
+                    <input type="text" class="form-input" id="profilePicUrlInput" placeholder="https://example.com/profile.jpg">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fondo de Portada (URL)</label>
+                    <input type="text" class="form-input" id="coverPicUrlInput" placeholder="https://example.com/cover.jpg">
+                </div>
+                <button class="btn" onclick="saveProfileSettings()">Guardar Configuración</button>
+            </div>
+        </div>
+
+        <!-- Main Content Display for Clients (Initially blurred) -->
+        <div class="section client-view">
+            <h2 class="section-title">Galería Exclusiva</h2>
+            <div class="content-grid" id="clientContentGrid">
+                <!-- Client content cards will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Add Content Modal -->
+    <div class="modal" id="addContentModal">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closeModal('addContentModal')">×</button>
+            <h2>Agregar Nuevo Contenido</h2>
+            <div class="content-type-selector">
+                <button class="content-type-btn active" data-type="photo">📷 Foto</button>
+                <button class="content-type-btn" data-type="video">🎬 Video</button>
+            </div>
+            <div class="upload-area" onclick="document.getElementById('mediaUploadInput').click()">
+                <div class="upload-icon">⬆️</div>
+                <p>Arrastra o haz clic aquí para subir tu archivo</p>
+                <p style="font-size: 0.8em; color: var(--text-muted);">Soportado: JPG, PNG, MP4, MOV</p>
+            </div>
+            <input type="file" id="mediaUploadInput" accept="image/*,video/*" style="display: none;" onchange="previewMedia(event)">
+            <img id="mediaPreviewImg" class="modal-preview-media" style="display: none;" alt="Media Preview">
+            <video id="mediaPreviewVideo" class="modal-preview-media" controls style="display: none;"></video>
+            <div class="form-group">
+                <label class="form-label">Título del Contenido</label>
+                <input type="text" class="form-input" id="contentTitleInput" placeholder="Ej: Foto sensual en la playa">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Precio (USD)</label>
+                <input type="number" class="form-input" id="contentPriceInput" placeholder="Ej: 5.99" min="0.99" step="0.01">
+            </div>
+            <button class="btn" onclick="saveContent()">Guardar Contenido</button>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <button class="modal-close-btn" onclick="closeModal('purchaseModal')">×</button>
+            <h2 id="purchaseModalTitle"></h2>
+            <img id="purchaseModalPreview" class="modal-preview-media" alt="Preview">
+            <div class="purchase-price-modal" id="purchaseModalPrice">$0.00</div>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Acceso ilimitado al contenido una vez comprado.</p>
+
+            <h4>Selecciona tu método de pago:</h4>
+            <div class="payment-methods" id="clientPaymentMethods">
+                <div class="payment-method" onclick="selectPaymentMethod(this, 'visa')" data-method="visa">
+                    <div class="payment-method-icon">💳</div><div class="payment-method-name">Visa</div>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod(this, 'mastercard')" data-method="mastercard">
+                    <div class="payment-method-icon">💳</div><div class="payment-method-name">Mastercard</div>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod(this, 'paypal')" data-method="paypal">
+                    <div class="payment-method-icon">🅿️</div><div class="payment-method-name">PayPal</div>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod(this, 'binance')" data-method="binance">
+                    <div class="payment-method-icon">₿</div><div class="payment-method-name">Binance</div>
+                </div>
+                <div class="payment-method" onclick="selectPaymentMethod(this, 'lemon')" data-method="lemon">
+                    <div class="payment-method-icon">🍋</div><div class="payment-method-name">Lemon Cash</div>
+                </div>
+                 <div class="payment-method" onclick="selectPaymentMethod(this, 'pagoefectivo')" data-method="pagoefectivo">
+                    <div class="payment-method-icon">💵</div><div class="payment-method-name">Pago Efectivo</div>
+                </div>
+            </div>
+
+            <div class="spinner" id="purchaseSpinner"></div>
+            <button class="btn btn-primary" id="purchaseBtn" onclick="simulatePurchase()">Pagar Ahora</button>
+        </div>
+    </div>
+
+    <!-- View Content Modal (Unlocked) -->
+    <div class="modal" id="viewModal">
+        <button class="modal-close-btn" onclick="closeModal('viewModal')">×</button>
+        <div class="view-modal-content">
+            <img id="viewModalMedia" class="view-modal-media" alt="Contenido Desbloqueado">
+            <video id="viewModalVideo" class="view-modal-media" controls style="display: none;"></video>
+            <div class="view-warning">
+                ⚠️ Está prohibido tomar capturas de pantalla o grabar este contenido. Tu actividad está siendo monitoreada.
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Area -->
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <div class="security-warning-overlay" id="securityWarningOverlay">
+        <div>
+            ¡Alerta de Seguridad!
+            <p style="font-size: 0.8em; margin-top: 10px;">Detectamos un intento de captura de pantalla o grabación de pantalla. Para proteger el contenido exclusivo, esta acción ha sido bloqueada.</p>
+            <button class="btn" onclick="hideSecurityWarning()">Entendido</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Global Variables ---
+        let contentItems = []; // Stores all content (creator's dashboard)
+        let clientContentState = {}; // Stores unlocked state for clients per item ID
+        let currentModal = null;
+        let activeTab = 'content';
+        let currentContentType = 'photo';
+        let selectedPaymentMethod = null;
+        let selectedCreatorPaymentMethod = null;
+        let currentContentBeingProcessed = null; // For purchase/view modals
+
+        // --- Creator Data ---
+        let creatorData = {
+            name: "Valeria Tolentino",
+            bio: "Explora mi mundo más íntimo y privado. Contenido exclusivo solo para ti.",
+            profilePicUrl: "",
+            coverPicUrl: "",
+            earnings: { total: 1500.50, pending: 450.20, sales: 65 },
+            transactions: [
+                { id: 1, date: '2024-01-01T10:00:00Z', type: 'sale', amount: 5.99, method: 'Visa', item: 'Photo', status: 'completed' },
+                { id: 2, date: '2024-01-02T11:30:00Z', type: 'sale', amount: 12.99, method: 'PayPal', item: 'Video', status: 'completed' },
+                { id: 3, date: '2024-01-15T09:00:00Z', type: 'withdrawal', amount: -500.00, method: 'Bank Transfer', status: 'processing' }
+            ],
+            withdrawalSettings: {
+                method: null,
+                accountDetails: ""
+            }
+        };
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadInitialData();
+            setupTabNavigation();
+            setupSecurityListeners();
+            updateCreatorDashboard();
+            renderContentGrid('contentGrid', contentItems, true); // Render for creator
+            renderContentGrid('clientContentGrid', contentItems, false); // Render for client (initially blurred)
+            updateEarningsStats();
+            renderTransactionHistory();
+            updateProfileForm();
+            showNotification("¡Bienvenido al panel de control de Valeria Tolentino Hot!");
+        });
+
+        // --- Data Persistence (Simulated using localStorage) ---
+        function loadInitialData() {
+            const savedCreatorData = localStorage.getItem('valeriaCreatorData');
+            if (savedCreatorData) {
+                creatorData = JSON.parse(savedCreatorData);
+            }
+            // Pre-populate with some sample content if none exists
+            if (creatorData.contentItems && creatorData.contentItems.length > 0) {
+                contentItems = creatorData.contentItems;
+            } else {
+                contentItems = [
+                    { id: 1, type: 'photo', url: 'https://via.placeholder.com/400x300/c0392b/ffffff?text=Sexy+Pose+1', price: 5.99, title: 'Pose at Sunset' },
+                    { id: 2, type: 'video', url: 'https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4', price: 12.99, title: 'Intimate Dance' },
+                    { id: 3, type: 'photo', url: 'https://via.placeholder.com/400x300/e74c3c/ffffff?text=Hot+Shot+2', price: 7.50, title: 'Bedroom Bliss' },
+                    { id: 4, type: 'photo', url: 'https://via.placeholder.com/400x300/1a1a1a/ffffff?text=Artistic+Nude', price: 9.99, title: 'Artistic Nude' }
+                ];
+                creatorData.contentItems = contentItems; // Save initial content
+            }
+             // Ensure clientState is initialized if not already saved
+            if (!creatorData.clientContentState) {
+                creatorData.clientContentState = {};
+            }
+            clientContentState = creatorData.clientContentState;
+        }
+
+        function saveCreatorData() {
+            creatorData.contentItems = contentItems;
+            creatorData.clientContentState = clientContentState;
+            localStorage.setItem('valeriaCreatorData', JSON.stringify(creatorData));
+        }
+
+        // --- Tab Navigation ---
+        function setupTabNavigation() {
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const tabId = tab.getAttribute('data-tab');
+                    document.querySelectorAll('.admin-tab-content').forEach(content => content.classList.remove('active'));
+                    document.getElementById(`admin-${tabId}`).classList.add('active');
+                    activeTab = tabId;
+                });
+            });
+        }
+
+        // --- Content Management ---
+        function renderContentGrid(gridId, items, isCreatorView) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = ''; // Clear existing content
+
+            items.forEach(item => {
+                const isLocked = !clientContentState[item.id]; // Check if item is unlocked for client
+                const card = createContentCard(item, isLocked, isCreatorView);
+                grid.appendChild(card);
+            });
+
+            // Add button to creator's grid if it's the creator view
+            if (isCreatorView) {
+                const addButton = document.createElement('div');
+                addButton.className = 'content-card';
+                addButton.style.height = '300px'; // Match media height
+                addButton.style.display = 'flex';
+                addButton.style.alignItems = 'center';
+                addButton.style.justifyContent = 'center';
+                addButton.style.background = 'rgba(255,255,255,0.05)';
+                addButton.style.cursor = 'pointer';
+                addButton.style.border = '3px dashed var(--text-muted)';
+                addButton.innerHTML = `<span style="font-size: 3em; color: var(--text-muted);">+</span>`;
+                addButton.onclick = openAddContentModal;
+                grid.appendChild(addButton);
+            }
+        }
+
+        function createContentCard(item, isLocked, isCreatorView) {
+            const card = document.createElement('div');
+            card.className = `content-card ${!isLocked ? 'unlocked' : ''}`;
+            card.setAttribute('data-id', item.id);
+
+            const mediaType = item.type === 'photo' ? 'img' : 'video';
+            const mediaElement = `<${mediaType} src="${item.url}" alt="${item.title}"></${mediaType}>`;
+
+            let cardHTML = `
+                <div class="content-media-wrapper">
+                    ${mediaElement}
+                    <div class="content-overlay">
+                        <div class="content-lock-icon">🔒</div>
+                        <div class="content-price">$${item.price.toFixed(2)} USD</div>
+                        <div class="content-title">${item.title}</div>
+                    </div>
+                </div>
+                <div class="content-info">
+                    <div class="content-actions">
+            `;
+
+            if (isCreatorView) {
+                cardHTML += `
+                    <button class="btn btn-secondary" onclick="editContent(${item.id})">Editar</button>
+                    <button class="btn btn-delete" onclick="deleteContent(${item.id})">Eliminar</button>
+                `;
+            } else { // Client view
+                if (isLocked) {
+                    cardHTML += `
+                        <button class="btn" onclick="openPurchaseModal(${item.id})">Comprar</button>
+                    `;
+                } else {
+                    cardHTML += `
+                        <button class="btn btn-secondary" onclick="viewUnlockedContent(${item.id})">Ver</button>
+                    `;
+                }
+            }
+            cardHTML += `
+                    </div>
+                </div>
+            `;
+            card.innerHTML = cardHTML;
+            return card;
+        }
+
+        function openAddContentModal() {
+            currentModal = 'addContentModal';
+            document.getElementById(currentModal).classList.add('active');
+            document.getElementById('mediaUploadInput').value = '';
+            document.getElementById('mediaPreviewImg').style.display = 'none';
+            document.getElementById('mediaPreviewVideo').style.display = 'none';
+            document.getElementById('contentTitleInput').value = '';
+            document.getElementById('contentPriceInput').value = '';
+            document.querySelector('.content-type-btn[data-type="photo"]').classList.add('active');
+            document.querySelector('.content-type-btn[data-type="video"]').classList.remove('active');
+            currentContentType = 'photo';
+        }
+
+        function previewMedia(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (file.type.startsWith('image/')) {
+                    document.getElementById('mediaPreviewImg').src = e.target.result;
+                    document.getElementById('mediaPreviewImg').style.display = 'block';
+                    document.getElementById('mediaPreviewVideo').style.display = 'none';
+                    currentContentType = 'photo';
+                } else if (file.type.startsWith('video/')) {
+                    document.getElementById('mediaPreviewVideo').src = e.target.result;
+                    document.getElementById('mediaPreviewVideo').style.display = 'block';
+                    document.getElementById('mediaPreviewImg').style.display = 'none';
+                    currentContentType = 'video';
+                }
+                // Update active button
+                document.querySelectorAll('.content-type-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector(`.content-type-btn[data-type="${currentContentType}"]`).classList.add('active');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveContent() {
+            const fileInput = document.getElementById('mediaUploadInput');
+            const titleInput = document.getElementById('contentTitleInput');
+            const priceInput = document.getElementById('contentPriceInput');
+
+            if (!fileInput.files[0]) {
+                showNotification("Por favor, sube un archivo de imagen o video.", "error");
+                return;
+            }
+            if (!titleInput.value.trim()) {
+                showNotification("Por favor, ingresa un título para el contenido.", "error");
+                return;
+            }
+            const price = parseFloat(priceInput.value);
+            if (isNaN(price) || price < 0.99) {
+                showNotification("Por favor, ingresa un precio válido (mínimo $0.99).", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const newItem = {
+                    id: Date.now(), // Unique ID
+                    type: currentContentType,
+                    url: e.target.result,
+                    title: titleInput.value.trim(),
+                    price: price,
+                    isLocked: true // Default locked for new content
+                };
+                contentItems.push(newItem);
+                saveCreatorData();
+                renderContentGrid('contentGrid', contentItems, true); // Update creator view
+                renderContentGrid('clientContentGrid', contentItems, false); // Update client view
+                closeModal('addContentModal');
+                showNotification("Contenido agregado exitosamente!");
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+
+        function editContent(id) {
+            const item = contentItems.find(item => item.id === id);
+            if (!item) return;
+
+            const newPrice = prompt(`Editar precio para "${item.title}" (actual: $${item.price.toFixed(2)} USD)`, item.price.toFixed(2));
+            if (newPrice !== null) {
+                const parsedPrice = parseFloat(newPrice);
+                if (!isNaN(parsedPrice) && parsedPrice >= 0.99) {
+                    item.price = parsedPrice;
+                    saveCreatorData();
+                    updateCreatorDashboard(); // Re-render grids
+                    showNotification("Precio actualizado.");
+                } else {
+                    showNotification("Precio inválido.", "error");
+                }
+            }
+        }
+
+        function deleteContent(id) {
+            if (confirm("¿Estás seguro de que deseas eliminar este contenido? Esta acción no se puede deshacer.")) {
+                contentItems = contentItems.filter(item => item.id !== id);
+                delete clientContentState[id]; // Remove from client's unlocked state
+                saveCreatorData();
+                renderContentGrid('contentGrid', contentItems, true);
+                renderContentGrid('clientContentGrid', contentItems, false);
+                showNotification("Contenido eliminado.");
+            }
+        }
+
+        // --- Client Interaction Modals ---
+        function openPurchaseModal(itemId) {
+            currentContentBeingProcessed = contentItems.find(item => item.id === itemId);
+            if (!currentContentBeingProcessed) return;
+
+            currentModal = 'purchaseModal';
+            document.getElementById(currentModal).classList.add('active');
+            document.getElementById('purchaseModalTitle').textContent = `Comprar: ${currentContentBeingProcessed.title}`;
+            document.getElementById('purchaseModalPrice').textContent = `$${currentContentBeingProcessed.price.toFixed(2)} USD`;
+            
+            // Set preview media
+            const previewElement = document.getElementById('purchaseModalPreview');
+            previewElement.style.display = 'block';
+            if (currentContentBeingProcessed.type === 'photo') {
+                previewElement.src = currentContentBeingProcessed.url;
+                previewElement.tagName = 'IMG';
+            } else {
+                previewElement.src = currentContentBeingProcessed.url;
+                previewElement.tagName = 'VIDEO';
+            }
+            previewElement.style.filter = 'blur(var(--blur-strength))'; // Ensure blurred in preview
+            
+            selectedPaymentMethod = null;
+            document.querySelectorAll('.payment-method').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById('purchaseBtn').style.display = 'block';
+            document.getElementById('purchaseSpinner').style.display = 'none';
+        }
+
+        function selectPaymentMethod(element, method) {
+            document.querySelectorAll('.payment-method').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedPaymentMethod = method;
+        }
+
+        function simulatePurchase() {
+            if (!selectedPaymentMethod) {
+                showNotification("Por favor, selecciona un método de pago.", "error");
+                return;
+            }
+
+            document.getElementById('purchaseBtn').style.display = 'none';
+            document.getElementById('purchaseSpinner').style.display = 'block';
+
+            setTimeout(() => {
+                // Simulate successful payment
+                clientContentState[currentContentBeingProcessed.id] = true; // Unlock content for client
+                creatorData.earnings.total += currentContentBeingProcessed.price;
+                creatorData.earnings.pending += currentContentBeingProcessed.price;
+                creatorData.earnings.sales++;
+                creatorData.transactions.push({
+                    id: Date.now(),
+                    date: new Date().toISOString(),
+                    type: 'sale',
+                    amount: currentContentBeingProcessed.price,
+                    method: selectedPaymentMethod.toUpperCase(),
+                    item: currentContentBeingProcessed.type,
+                    status: 'completed'
+                });
+                saveCreatorData();
+
+                closeModal('purchaseModal');
+                showNotification(`¡Pago exitoso con ${selectedPaymentMethod.toUpperCase()}! Contenido desbloqueado.`);
+                
+                // Update client grid to show unlocked state
+                renderContentGrid('clientContentGrid', contentItems, false);
+
+                // Optionally, open view modal immediately
+                viewUnlockedContent(currentContentBeingProcessed.id);
+
+            }, 2000); // Simulate 2 seconds for payment processing
+        }
+
+        function viewUnlockedContent(itemId) {
+            const item = contentItems.find(item => item.id === itemId);
+            if (!item || clientContentState[item.id] !== true) {
+                 showNotification("Este contenido requiere ser comprado primero.", "error");
+                 return;
+            }
+
+            currentModal = 'viewModal';
+            document.getElementById(currentModal).classList.add('active');
+            document.getElementById('viewModal').classList.add('unlocked'); // Add class to remove blur
+            
+            const mediaElement = document.getElementById('viewModalMedia');
+            const videoElement = document.getElementById('viewModalVideo');
+
+            if (item.type === 'photo') {
+                mediaElement.style.display = 'block';
+                videoElement.style.display = 'none';
+                mediaElement.src = item.url;
+            } else {
+                mediaElement.style.display = 'none';
+                videoElement.style.display = 'block';
+                videoElement.src = item.url;
+                videoElement.load(); // Ensure video is ready
+                videoElement.play().catch(e => console.log("Autoplay prevented:", e));
+            }
+            
+            // Activate security measures
+            activateSecurityFeatures();
+        }
+
+        // --- Creator Earnings & Withdrawal ---
+        function updateEarningsStats() {
+            document.getElementById('totalEarnings').textContent = `$${creatorData.earnings.total.toFixed(2)}`;
+            document.getElementById('pendingBalance').textContent = `$${creatorData.earnings.pending.toFixed(2)}`;
+            document.getElementById('totalSales').textContent = creatorData.earnings.sales;
+        }
+
+        function renderTransactionHistory() {
+            const historyDiv = document.getElementById('transactionHistory');
+            historyDiv.innerHTML = ''; // Clear
+
+            if (creatorData.transactions.length === 0) {
+                historyDiv.innerHTML = '<p style="text-align: center; color: var(--text-muted); padding: 20px;">No hay transacciones aún.</p>';
+                return;
+            }
+
+            creatorData.transactions.forEach(tx => {
+                const txElem = document.createElement('div');
+                txElem.style.cssText = `
+                    display: flex; justify-content: space-between; align-items: center;
+                    padding: 15px; background: rgba(0,0,0,0.4); border-radius: 10px; margin-bottom: 10px;
+                    border-left: 5px solid ${tx.type === 'sale' ? 'var(--accent-gold)' : 'var(--primary-red)'};
+                `;
+                txElem.innerHTML = `
+                    <div>
+                        <div style="font-weight: bold; color: ${tx.type === 'sale' ? 'var(--accent-gold)' : 'var(--primary-red)'};">
+                            ${tx.type === 'sale' ? '+' : '-'}$${Math.abs(tx.amount).toFixed(2)} USD
+                        </div>
+                        <div style="font-size: 0.8em; color: var(--text-muted);">${tx.type.toUpperCase()} - ${tx.item || tx.method}</div>
+                    </div>
+                    <div style="font-size: 0.8em; color: var(--text-muted);">
+                        ${new Date(tx.date).toLocaleString()} (${tx.status})
+                    </div>
+                `;
+                historyDiv.appendChild(txElem);
+            });
+        }
+
+        function selectCreatorPayment(element, method) {
+            document.querySelectorAll('#creatorPaymentMethods .payment-method').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedCreatorPaymentMethod = method;
+        }
+
+        function requestWithdrawal() {
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const details = document.getElementById('creatorAccountDetails').value.trim();
+
+            if (isNaN(amount) || amount < 10) {
+                showNotification("Monto mínimo de retiro es $10 USD.", "error");
+                return;
+            }
+            if (amount > creatorData.earnings.pending) {
+                showNotification("Fondos insuficientes.", "error");
+                return;
+            }
+            if (!selectedCreatorPaymentMethod) {
+                showNotification("Selecciona un método de retiro.", "error");
+                return;
+            }
+            if (!details) {
+                showNotification("Ingresa los detalles de tu cuenta/billetera.", "error");
+                return;
+            }
+
+            // Update creator data for pending withdrawal
+            creatorData.earnings.pending -= amount;
+            creatorData.transactions.push({
+                id: Date.now(),
+                date: new Date().toISOString(),
+                type: 'withdrawal',
+                amount: -amount,
+                method: selectedCreatorPaymentMethod.toUpperCase(),
+                details: details,
+                status: 'processing'
+            });
+            creatorData.withdrawalSettings.method = selectedCreatorPaymentMethod;
+            creatorData.withdrawalSettings.accountDetails = details;
+
+            saveCreatorData();
+            updateEarningsStats();
+            renderTransactionHistory();
+            document.getElementById('withdrawAmount').value = '';
+            document.getElementById('creatorAccountDetails').value = '';
+            showNotification(`Solicitud de retiro de $${amount.toFixed(2)} USD enviada. Estado: Procesando.`);
+        }
+
+        // --- Profile Settings ---
+        function updateProfileForm() {
+            document.getElementById('profileNameInput').value = creatorData.name || "";
+            document.getElementById('profileBioInput').value = creatorData.bio || "";
+            document.getElementById('profilePicUrlInput').value = creatorData.profilePicUrl || "";
+            document.getElementById('coverPicUrlInput').value = creatorData.coverPicUrl || "";
+        }
+
+        function saveProfileSettings() {
+            creatorData.name = document.getElementById('profileNameInput').value.trim() || "Valeria Tolentino";
+            creatorData.bio = document.getElementById('profileBioInput').value.trim();
+            creatorData.profilePicUrl = document.getElementById('profilePicUrlInput').value.trim();
+            creatorData.coverPicUrl = document.getElementById('coverPicUrlInput').value.trim();
+            saveCreatorData();
+            showNotification("Configuración del perfil guardada.");
+            // Potentially update page title/header if dynamic
+        }
+
+        // --- Modal Handling ---
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            currentModal = null;
+            if (modalId === 'viewModal') {
+                // Stop media if it was video
+                const video = document.getElementById('viewModalVideo');
+                if (video.style.display !== 'none') {
+                    video.pause();
+                    video.removeAttribute('src'); // Clear source to stop playback
+                    video.load();
+                }
+                document.getElementById('viewModal').classList.remove('unlocked'); // Remove blur class
+                deactivateSecurityFeatures(); // Stop security listeners
+            }
+        }
+
+        // --- Notifications ---
+        function showNotification(message, type = "success") {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            // Add color classes based on type (optional, for now just generic)
+            if (type === "error") {
+                notification.style.background = "linear-gradient(135deg, #c0392b, #e74c3c)"; // Red for error
+            } else {
+                notification.style.background = "linear-gradient(135deg, #28a745, #20c997)"; // Green for success
+            }
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                notification.style.background = ""; // Reset color
+            }, 3000);
+        }
+
+        // --- Security Features ---
+        let securityListenersActive = false;
+        let securityWarningOverlay = document.getElementById('securityWarningOverlay');
+
+        function setupSecurityListeners() {
+            // Initial setup
+            document.addEventListener('keydown', handleSecurityKeys);
+            document.addEventListener('contextmenu', handleContextMenu);
+        }
+
+        function activateSecurityFeatures() {
+            if (!securityListenersActive) {
+                document.addEventListener('keydown', handleSecurityKeys);
+                document.addEventListener('contextmenu', handleContextMenu);
+                securityListenersActive = true;
+            }
+        }
+
+        function deactivateSecurityFeatures() {
+            document.removeEventListener('keydown', handleSecurityKeys);
+            document.removeEventListener('contextmenu', handleContextMenu);
+            securityListenersActive = false;
+        }
+        
+        function handleSecurityKeys(event) {
+            // Prevent PrintScreen key [1, 2, 9]
+            if (event.key === 'PrintScreen') {
+                event.preventDefault();
+                showSecurityWarning("PrintScreen key");
+                return;
+            }
+            // Prevent Ctrl+Shift+I (DevTools) [4, 9]
+            if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'i') {
+                event.preventDefault();
+                showSecurityWarning("Ctrl+Shift+I (DevTools)");
+                return;
+            }
+            // Prevent Ctrl+U (View Source) [4, 9]
+            if (event.ctrlKey && event.key.toLowerCase() === 'u') {
+                event.preventDefault();
+                showSecurityWarning("Ctrl+U (View Source)");
+                return;
+            }
+            // Prevent Ctrl+S (Save Page) - less effective for content itself, but a common security measure [2, 9]
+            if (event.ctrlKey && event.key.toLowerCase() === 's') {
+                event.preventDefault();
+                showSecurityWarning("Ctrl+S (Save Page)");
+                return;
+            }
+            // Prevent F12 (DevTools) [4]
+             if (event.key === 'F12') {
+                event.preventDefault();
+                showSecurityWarning("F12 (DevTools)");
+                return;
+            }
+        }
+
+        function handleContextMenu(event) {
+            event.preventDefault(); // Prevent right-click menu
+            showSecurityWarning("Right-click menu");
+        }
+
+        function showSecurityWarning(detectionMethod) {
+            securityWarningOverlay.classList.add('show');
+            console.warn(`Security Warning Triggered: ${detectionMethod}`); // Log for developer
+        }
+        
+        function hideSecurityWarning() {
+            securityWarningOverlay.classList.remove('show');
+        }
+
+        // Prevent closing the window if content is being processed (basic)
+        window.addEventListener('beforeunload', (event) => {
+            if (currentModal && (currentModal === 'purchaseModal' || currentModal === 'viewModal')) {
+                event.preventDefault();
+                event.returnValue = ''; // Required for Chrome
+                return 'Hay una operación en curso. ¿Estás seguro de que deseas salir?';
+            }
+        });
+
+    </script>
+</body>
+</html>
